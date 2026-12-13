@@ -1,48 +1,46 @@
-<body class="fixed w-full bg-center bg-cover bg-fixed" style="background-image: url(assets/image/sign-up-bg.jpg);">
-    <div class="w-[40%] h-screen p-5 flex items-center ">
-        <div class="w-full relative ">
-            <div class="w-full p-5">
-                <div class="flex justify-start items-center gap-3">
-                    <img src="assets/image/bsu-logo.png" width="90px">
-                    <div>
-                        <strong class="text-primary font-black">CICT - Extension  Office Management System</strong>
-                        <p>Bulacan State University</p>
-                    </div>
-                </div>
-                <br>
-                <strong>Create your Account</strong>
-                <p>Please Input Your Credentials!!</p>
-                <div class="w-full">
-                    <div class="w-full flex justify-between gap-2">
-                        <div class="input-group">
-                            <label class="label">First Name</label>
-                            <input autocomplete="off" name="Email" id="Email" class="input" type="text">
-                            <div></div>
-                        </div>
-                        <div class="input-group">
-                            <label class="label">Last Name</label>
-                            <input autocomplete="off" name="Email" id="Email" class="input" type="text">
-                            <div></div>
-                        </div>
-                    </div>
-                    <div class="input-group">
-                        <label class="label">Username</label>
-                        <input autocomplete="off" name="Email" id="Email" class="input" type="text">
-                        <div></div>
-                    </div>
-                    <div class="input-group">
-                        <label class="label">Password</label>
-                        <input autocomplete="off" name="Email" id="Email" class="input" type="password">
-                        <div></div>
-                    </div>
-                </div>
-                <div class="w-full flex justify-center mt-3">
-                    <button class="btn-primary w-[70%]" (click)="login()">
-                        Create Account
-                    </button>
-                </div>
-                
-            </div>
+<div class="grid min-h-screen lg:grid-cols-[1fr_1.15fr]">
+  <main class="flex items-center justify-center bg-white p-6 sm:p-10">
+    <div class="page-enter w-full max-w-md">
+      <div class="flex items-center gap-3">
+        <img src="assets/image/bsu-logo.png" alt="Bulacan State University seal" class="h-14 w-14">
+        <div class="leading-tight">
+          <p class="font-extrabold">CICT Extension Office</p>
+          <p class="text-xs text-ink-muted">Bulacan State University</p>
         </div>
+      </div>
+      <h1 class="mt-8 text-2xl font-extrabold tracking-tight">Create your account</h1>
+      <p class="mt-1 text-ink-muted">Enter your details to get started.</p>
+
+      <form class="mt-8 grid gap-5 sm:grid-cols-2" [formGroup]="form" (ngSubmit)="createAccount()" novalidate>
+        <label class="field">
+          <span>First name</span>
+          <input class="input" formControlName="firstName" autocomplete="given-name">
+          <small class="field-error" *ngIf="invalid('firstName')">Enter your first name.</small>
+        </label>
+        <label class="field">
+          <span>Last name</span>
+          <input class="input" formControlName="lastName" autocomplete="family-name">
+          <small class="field-error" *ngIf="invalid('lastName')">Enter your last name.</small>
+        </label>
+        <label class="field sm:col-span-2">
+          <span>Username</span>
+          <input class="input" formControlName="username" autocomplete="username">
+          <small class="field-error" *ngIf="invalid('username')">Choose a username.</small>
+        </label>
+        <label class="field sm:col-span-2">
+          <span>Password</span>
+          <input class="input" type="password" formControlName="password" autocomplete="new-password" placeholder="At least 8 characters">
+          <small class="field-error" *ngIf="invalid('password')">Use at least 8 characters.</small>
+        </label>
+        <button type="submit" class="btn-primary py-3 sm:col-span-2">Create account</button>
+      </form>
+
+      <p class="mt-8 text-center text-ink-muted">
+        Already registered? <a routerLink="/sign-in" class="font-bold text-brand-700 hover:underline">Log in</a>
+      </p>
     </div>
-</body>
+  </main>
+  <section class="relative hidden bg-cover bg-center lg:block" style="background-image: url(assets/image/sign-up-bg.jpg)">
+    <div class="absolute inset-0 bg-gradient-to-tl from-navy-900/90 via-navy-900/50 to-brand-800/40"></div>
+  </section>
+</div>

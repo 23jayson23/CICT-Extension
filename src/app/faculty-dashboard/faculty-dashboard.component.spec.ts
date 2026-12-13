@@ -1,23 +1,18 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
+import { RouterTestingModule } from '@angular/router/testing';
+import { AppModule } from '../app.module';
 import { FacultyDashboardComponent } from './faculty-dashboard.component';
 
 describe('FacultyDashboardComponent', () => {
-  let component: FacultyDashboardComponent;
-  let fixture: ComponentFixture<FacultyDashboardComponent>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ FacultyDashboardComponent ]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(FacultyDashboardComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+      imports: [AppModule, RouterTestingModule],
+    }).compileComponents();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should render', () => {
+    const fixture = TestBed.createComponent(FacultyDashboardComponent);
+    fixture.detectChanges();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });

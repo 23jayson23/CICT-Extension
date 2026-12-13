@@ -1,78 +1,98 @@
-
-// Custom Theming for Angular Material
-// For more information: https://material.angular.io/guide/theming
 @use '@angular/material' as mat;
-// Plus imports for other components in your app.
 
-// Include the common styles for Angular Material. We include this here so that you only
-// have to load a single css file for Angular Material in your app.
-// Be sure that you only ever include this mixin once!
-@include mat.core();
+$crimson: (
+  50: #fdf2f3, 100: #fbe1e4, 200: #f6c0c7, 300: #ee92a0, 400: #e35a6e,
+  500: #c8102e, 600: #b50e29, 700: #a00d25, 800: #7c0b1e, 900: #4e0712,
+  contrast: (
+    50: #15132b, 100: #15132b, 200: #15132b, 300: #15132b, 400: #ffffff,
+    500: #ffffff, 600: #ffffff, 700: #ffffff, 800: #ffffff, 900: #ffffff,
+  ),
+);
 
-// Define the palettes for your theme using the Material Design palettes available in palette.scss
-// (imported above). For each palette, you can optionally specify a default, lighter, and darker
-// hue. Available color palettes: https://material.io/design/color/
-$project-primary: mat.define-palette(mat.$indigo-palette);
-$project-accent: mat.define-palette(mat.$pink-palette, A200, A100, A400);
-
-// The warn palette is optional (defaults to red).
-$project-warn: mat.define-palette(mat.$red-palette);
-
-// Create the theme object. A theme consists of configurations for individual
-// theming systems such as "color" or "typography".
-$project-theme: mat.define-light-theme((
-  color: (
-    primary: $project-primary,
-    accent: $project-accent,
-    warn: $project-warn,
-  )
+$primary: mat.define-palette($crimson, 500);
+$theme: mat.define-light-theme((
+  color: (primary: $primary, accent: $primary),
+  typography: mat.define-typography-config($font-family: '"Plus Jakarta Sans", system-ui, sans-serif'),
 ));
 
-// Include theme styles for core and each component used in your app.
-// Alternatively, you can import and @include the theme mixins for each component
-// that you are using.
-@include mat.all-component-themes($project-theme);
+@include mat.core();
+@include mat.core-theme($theme);
+@include mat.dialog-theme($theme);
+@include mat.snack-bar-theme($theme);
 
-/* You can add global styles to this file, and also import other style files */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html, body { @apply h-full; }
+  body { @apply m-0 bg-surface font-sans text-sm text-ink antialiased; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-brand-600; }
+}
+
 @layer components {
-    .btn-primary {
-        @apply bg-[#FF1E1E] w-full p-3 rounded text-[#ffff] font-semibold;
-    }
-    .side-btn{
-        @apply w-full flex justify-start items-center text-[15px] p-2 gap-3 rounded hover:bg-primary hover:text-based transition duration-500 ease-in-out;
-    }
-    .table-part{
-        @apply w-full flex items-center p-1 text-[12px] overflow-hidden;
-    }
-}
-  
-.activate{
-    color:#ffff;
-    background: #a30401;
-    animation: anim 2.5s infinite ease-in-out;background: #a30401;
-    background: -webkit-linear-gradient(57deg, #a30401 0%, #ff383f 50%, #e138ff 100%);
-    background: linear-gradient(57deg, #a30401 0%, #ff383f 50%, #e138ff 100%);
-    background-size: 400% 400%;
-}
-
-@keyframes anim {
-    0%{
-        background-position: 0 50%;
-    }
-    50%{
-        background-position: 100% 50%;
-    }
-    100%{
-        background-position: 0 50%;
-    }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+      transition duration-200 disabled:cursor-not-allowed disabled:opacity-50;
   }
-  
-.scrollbar-hide::-webkit-scrollbar {
-    display: none;
-}
-html, body { height: 100%; }
-body { margin: 0; font-family: 'Montserrat', sans-serif; }
+  .btn .material-icons-outlined { @apply text-[18px]; }
+  .btn-primary {
+    @apply btn bg-gradient-to-b from-brand-500 to-brand-700 text-white
+      shadow-[0_8px_18px_-8px_rgba(200,16,46,.7)] enabled:hover:-translate-y-px enabled:hover:brightness-110;
+  }
+  .btn-secondary { @apply btn border border-line bg-white text-ink enabled:hover:border-ink/20 enabled:hover:bg-surface; }
+  .btn-ghost { @apply btn px-2.5 py-1.5 text-ink-soft enabled:hover:bg-ink/5 enabled:hover:text-ink; }
 
+  .card { @apply rounded-2xl border border-line bg-white p-5 shadow-card sm:p-6; }
+  .card-title { @apply text-base font-bold tracking-tight; }
+  .card-sub { @apply mt-0.5 text-xs text-ink-muted; }
+
+  .field { @apply block; }
+  .field > span { @apply mb-1.5 block text-xs font-semibold text-ink-soft; }
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface/60 px-3.5 py-2.5 text-sm text-ink outline-none
+      transition placeholder:text-ink-muted/70 hover:border-ink/20 focus:border-brand-600 focus:bg-white
+      focus:ring-4 focus:ring-brand-600/10;
+  }
+  textarea.input { @apply min-h-[110px] resize-y; }
+  .field-error { @apply mt-1 block text-xs font-medium text-brand-700; }
+
+  .search { @apply relative block; }
+  .search > .material-icons-outlined { @apply pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-ink-muted; }
+  .search > .input { @apply pl-10; }
+
+  .table { @apply w-full border-collapse text-left text-sm; }
+  .table th { @apply whitespace-nowrap border-b border-line px-3 py-3 text-[11px] font-bold uppercase tracking-wider text-ink-muted; }
+  .table td { @apply border-b border-line/70 px-3 py-3 align-middle; }
+  .table tbody tr { @apply transition-colors hover:bg-surface; }
+
+  .badge { @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold; }
+  .badge::before { content: ''; @apply h-1.5 w-1.5 rounded-full bg-current; }
+  .badge-success { @apply badge bg-emerald-50 text-emerald-700; }
+  .badge-warning { @apply badge bg-amber-50 text-amber-800; }
+  .badge-danger { @apply badge bg-brand-50 text-brand-700; }
+  .badge-neutral { @apply badge bg-ink/5 text-ink-soft; }
+
+  .avatar { @apply grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-xs font-extrabold text-brand-700; }
+
+  .nav-link {
+    @apply relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-semibold
+      text-white/70 transition hover:bg-white/5 hover:text-white disabled:cursor-default disabled:hover:bg-transparent
+      disabled:hover:text-white/70;
+  }
+  .nav-link .material-icons-outlined { @apply text-[20px]; }
+  .nav-link.is-active { @apply bg-white/10 text-white; }
+  .nav-link.is-active::before { content: ''; @apply absolute inset-y-2 -left-3 w-1 rounded-r-full bg-gold-500; }
+
+  .page-enter { animation: rise .35s ease both; }
+
+  .mat-mdc-dialog-container .mdc-dialog__surface { border-radius: 1rem !important; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

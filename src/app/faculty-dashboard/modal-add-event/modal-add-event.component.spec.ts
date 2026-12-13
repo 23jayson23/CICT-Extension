@@ -1,23 +1,20 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
+import { RouterTestingModule } from '@angular/router/testing';
+import { MatDialogRef } from '@angular/material/dialog';
+import { AppModule } from '../../app.module';
 import { ModalAddEventComponent } from './modal-add-event.component';
 
 describe('ModalAddEventComponent', () => {
-  let component: ModalAddEventComponent;
-  let fixture: ComponentFixture<ModalAddEventComponent>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ModalAddEventComponent ]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(ModalAddEventComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+      imports: [AppModule, RouterTestingModule],
+      providers: [{ provide: MatDialogRef, useValue: {} }],
+    }).compileComponents();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should render', () => {
+    const fixture = TestBed.createComponent(ModalAddEventComponent);
+    fixture.detectChanges();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });

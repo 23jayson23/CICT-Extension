@@ -1,23 +1,18 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
+import { RouterTestingModule } from '@angular/router/testing';
+import { AppModule } from '../app.module';
 import { PartnershipComponent } from './partnership.component';
 
 describe('PartnershipComponent', () => {
-  let component: PartnershipComponent;
-  let fixture: ComponentFixture<PartnershipComponent>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PartnershipComponent ]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(PartnershipComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+      imports: [AppModule, RouterTestingModule],
+    }).compileComponents();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should render', () => {
+    const fixture = TestBed.createComponent(PartnershipComponent);
+    fixture.detectChanges();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });

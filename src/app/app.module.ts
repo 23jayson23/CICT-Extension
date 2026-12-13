@@ -1,13 +1,16 @@
 import { NgModule } from '@angular/core';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
-import { MatDialogModule} from '@angular/material/dialog';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatSnackBarModule, MAT_SNACK_BAR_DEFAULT_OPTIONS } from '@angular/material/snack-bar';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { ShellComponent } from './layout/shell.component';
 import { AdminComponent } from './admin/admin.component';
 import { SignInFacultyComponent } from './sign-in-faculty/sign-in-faculty.component';
 import { SignUpFacultyComponent } from './sign-up-faculty/sign-up-faculty.component';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ProgramComponent } from './program/program.component';
 import { AdminManageAccountComponent } from './admin-manage-account/admin-manage-account.component';
 import { PartnershipComponent } from './partnership/partnership.component';
@@ -17,6 +20,7 @@ import { ModalAddEventComponent } from './faculty-dashboard/modal-add-event/moda
 @NgModule({
   declarations: [
     AppComponent,
+    ShellComponent,
     AdminComponent,
     SignInFacultyComponent,
     SignUpFacultyComponent,
@@ -25,16 +29,19 @@ import { ModalAddEventComponent } from './faculty-dashboard/modal-add-event/moda
     PartnershipComponent,
     FacultyDashboardComponent,
     ModalAddEventComponent,
- 
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule,
-    MatDialogModule,
     BrowserAnimationsModule,
-    
+    AppRoutingModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatDialogModule,
+    MatSnackBarModule,
   ],
-  providers: [],
+  providers: [
+    { provide: MAT_SNACK_BAR_DEFAULT_OPTIONS, useValue: { duration: 3000 } },
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

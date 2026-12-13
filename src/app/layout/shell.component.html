@@ -1,0 +1,58 @@
+<div class="flex h-screen overflow-hidden">
+  <button *ngIf="menuOpen" type="button" aria-label="Close menu" class="fixed inset-0 z-30 bg-navy-900/50 lg:hidden"
+    (click)="menuOpen = false"></button>
+
+  <aside class="fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col bg-gradient-to-b from-navy-800 to-navy-900 p-4 transition-all duration-300 lg:visible lg:static lg:translate-x-0"
+    [class.invisible]="!menuOpen" [class.-translate-x-full]="!menuOpen">
+    <div class="flex items-center gap-3 px-1 pb-6">
+      <img src="assets/image/bsu-logo.png" alt="Bulacan State University seal" class="h-11 w-11 rounded-full bg-white p-0.5">
+      <div class="leading-tight">
+        <p class="text-sm font-extrabold text-white">CICT Extension</p>
+        <p class="text-[11px] text-white/60">Office Management System</p>
+      </div>
+    </div>
+
+    <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-[.18em] text-gold-300/80">Menu</p>
+    <nav class="flex flex-1 flex-col gap-1 overflow-y-auto px-3 -mx-3">
+      <ng-container *ngFor="let item of nav">
+        <a *ngIf="item.path; else soon" class="nav-link" [routerLink]="item.path" routerLinkActive="is-active"
+          ariaCurrentWhenActive="page" (click)="menuOpen = false">
+          <span class="material-icons-outlined" aria-hidden="true">{{ item.icon }}</span>{{ item.label }}
+        </a>
+        <ng-template #soon>
+          <button type="button" class="nav-link" disabled>
+            <span class="material-icons-outlined" aria-hidden="true">{{ item.icon }}</span>{{ item.label }}
+            <span class="ml-auto rounded-full bg-white/10 px-2 py-0.5 text-[10px]">Soon</span>
+          </button>
+        </ng-template>
+      </ng-container>
+    </nav>
+
+    <a class="nav-link border-t border-white/10" routerLink="/sign-in">
+      <span class="material-icons-outlined" aria-hidden="true">logout</span>Log out
+    </a>
+  </aside>
+
+  <div class="flex min-w-0 flex-1 flex-col">
+    <header class="flex items-center gap-3 border-b border-line bg-white/80 px-4 py-3 backdrop-blur sm:px-8">
+      <button type="button" class="btn-ghost lg:hidden" aria-label="Open menu" (click)="menuOpen = true">
+        <span class="material-icons-outlined" aria-hidden="true">menu</span>
+      </button>
+      <h1 class="truncate text-lg font-extrabold tracking-tight sm:text-xl">{{ title$ | async }}</h1>
+      <span class="badge-neutral ml-auto hidden sm:inline-flex">Sample data</span>
+      <div class="ml-auto flex items-center gap-3 sm:ml-0">
+        <div class="hidden text-right leading-tight sm:block">
+          <p class="text-sm font-bold">Manalad Julius</p>
+          <p class="text-xs capitalize text-ink-muted">{{ role }}</p>
+        </div>
+        <img src="assets/image/profile.jpg" alt="" class="h-10 w-10 rounded-full object-cover ring-2 ring-gold-500/60">
+      </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto p-4 sm:p-8">
+      <div class="page-enter mx-auto max-w-7xl">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </div>
+</div>

@@ -1,44 +1,46 @@
-<div class="w-full h-screen fixed flex justify-center items-center bg-cover bg-fixed bg-center" style="background-image: url(assets/image/sign-in-bg.jpg);">
-    <div class="flex flex-col w-[30%]">
-        <div class="flex flex-col justify-start items-center">
-            <img src="assets/image/bsu-logo.png" width="100px">
-            <strong class="montserrat text-[20px] font-black text-primary">CICT - Extension  Office Management System</strong>
-        </div>
-        <div clas="flex flex-col w-[50%] justify-start gap-2">
-            <div>
-                <strong class="montserrat text-[20px] font-extrabold text-secondary">Log In </strong>
-                <p class="">Please input credentials</p>
-            </div>
-            <div class="input-group">
-                <label class="label">Username</label>
-                <input autocomplete="off" name="Email" id="Email" class="input" type="text">
-                <div></div>
-            </div>
-            <div class="input-group">
-                <label class="label">Password</label>
-                <input autocomplete="off" name="Email" id="Email" class="input" type="password">
-                <div></div>
-            </div>
-            <div class="flex justify-around w-full items-center">
-                <div class="w-[50%] flex gap-2 items-center">
-                    <input checked="checked" type="checkbox">
-                    <p>Show Password</p>
-                </div>
-                <button class="w-[50%]">
-                    Forget Password
-                </button>
-            </div>
-            <br>            
-            <button class="btn-primary" (click)="login()">
-                Log In
-            </button>
-            <br>
-            <button class="w-full text-center mt-3" (click)="signup()">
-                <p class="text-primary cursor font-bold">_________Sign-Up___________</p>
-            </button>
-        </div>
-        <div>
-            
-        </div>
+<div class="grid min-h-screen lg:grid-cols-[1.15fr_1fr]">
+  <section class="relative hidden overflow-hidden bg-cover bg-center lg:block" style="background-image: url(assets/image/sign-in-bg.jpg)">
+    <div class="absolute inset-0 bg-gradient-to-br from-navy-900/95 via-navy-900/80 to-brand-800/70"></div>
+    <div class="relative flex h-full flex-col justify-end p-14 text-white">
+      <p class="text-xs font-bold uppercase tracking-[.25em] text-gold-300">Bulacan State University</p>
+      <h2 class="mt-4 max-w-lg text-4xl font-extrabold leading-tight tracking-tight">
+        Extension programs and partnerships, managed in one place.
+      </h2>
+      <p class="mt-4 max-w-md text-white/70">College of Information and Communications Technology</p>
     </div>
+  </section>
+
+  <main class="flex items-center justify-center bg-white p-6 sm:p-10">
+    <div class="page-enter w-full max-w-sm">
+      <img src="assets/image/bsu-logo.png" alt="Bulacan State University seal" class="h-16 w-16">
+      <h1 class="mt-6 text-2xl font-extrabold tracking-tight">Welcome back</h1>
+      <p class="mt-1 text-ink-muted">Log in to the CICT Extension Office Management System.</p>
+
+      <form class="mt-8 space-y-5" [formGroup]="form" (ngSubmit)="login()" novalidate>
+        <label class="field">
+          <span>Username</span>
+          <input class="input" type="text" formControlName="username" autocomplete="username">
+          <small class="field-error" *ngIf="form.controls.username.touched && form.controls.username.invalid">Enter your username.</small>
+        </label>
+        <div>
+          <label class="field">
+            <span>Password</span>
+            <input class="input" [type]="showPassword ? 'text' : 'password'" formControlName="password" autocomplete="current-password">
+            <small class="field-error" *ngIf="form.controls.password.touched && form.controls.password.invalid">Enter your password.</small>
+          </label>
+          <div class="mt-3 flex items-center justify-between text-xs">
+            <label class="flex items-center gap-2 text-ink-soft">
+              <input type="checkbox" class="accent-brand-600" (change)="showPassword = !showPassword">Show password
+            </label>
+            <button type="button" class="font-semibold text-brand-700 hover:underline" (click)="forgotPassword()">Forgot password?</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary w-full py-3">Log in</button>
+      </form>
+
+      <p class="mt-8 text-center text-ink-muted">
+        New to the system? <a routerLink="/sign-up" class="font-bold text-brand-700 hover:underline">Create an account</a>
+      </p>
+    </div>
+  </main>
 </div>

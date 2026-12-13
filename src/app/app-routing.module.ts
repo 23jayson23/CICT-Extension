@@ -8,16 +8,32 @@ import { ProgramComponent } from './program/program.component';
 import { AdminManageAccountComponent } from './admin-manage-account/admin-manage-account.component';
 import { PartnershipComponent } from './partnership/partnership.component';
 import { FacultyDashboardComponent } from './faculty-dashboard/faculty-dashboard.component';
+import { ShellComponent } from './layout/shell.component';
 
 const routes: Routes = [
-  {path: '', component: SignInFacultyComponent},
-  {path: 'sign-in', component: SignInFacultyComponent},
-  {path: 'sign-up', component: SignUpFacultyComponent},
-  {path: 'admin-page', component: AdminComponent},
-  {path: 'program', component: ProgramComponent},
-  {path: 'manage-account', component: AdminManageAccountComponent},
-  {path: 'partnership', component: PartnershipComponent},
-  {path: 'faculty', component: FacultyDashboardComponent},
+  { path: '', pathMatch: 'full', component: SignInFacultyComponent },
+  { path: 'sign-in', component: SignInFacultyComponent },
+  { path: 'sign-up', component: SignUpFacultyComponent },
+  {
+    path: '',
+    component: ShellComponent,
+    data: { role: 'admin' },
+    children: [
+      { path: 'admin-page', component: AdminComponent, data: { title: 'Dashboard' } },
+      { path: 'program', component: ProgramComponent, data: { title: 'Program Management' } },
+      { path: 'manage-account', component: AdminManageAccountComponent, data: { title: 'Manage Accounts' } },
+      { path: 'partnership', component: PartnershipComponent, data: { title: 'Partnerships' } },
+    ],
+  },
+  {
+    path: '',
+    component: ShellComponent,
+    data: { role: 'faculty' },
+    children: [
+      { path: 'faculty', component: FacultyDashboardComponent, data: { title: 'Programs' } },
+    ],
+  },
+  { path: '**', redirectTo: '' },
 ];
 
 @NgModule({
